@@ -1,0 +1,85 @@
+name: CI – Belegarbeit & Docker-Beispiele
+
+on:
+  push:
+    branches:
+      - '**'
+    paths-ignore:
+      - '07 - Liefergeschwindigkeit.pdf'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-belegarbeit:
+    name: Build Belegarbeit (LaTeX -> PDF)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX document
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: beleg
+          root_file: "vorlage.tex"
+          args: -pdf -interaction=nonstopmode -halt-on-error -jobname=beleg
+
+      - name: Copy compiled PDF to repository root
+        run: cp "beleg/beleg.pdf" "07 - Liefergeschwindigkeit.pdf"
+
+      - name: Upload Belegarbeit PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: belegarbeit-pdf
+          path: "07 - Liefergeschwindigkeit.pdf"
+
+      - name: Commit generated PDF to root
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -n "$(git status --porcelain -- '07 - Liefergeschwindigkeit.pdf')" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add "07 - Liefergeschwindigkeit.pdf"
+            git commit -m "chore(ci): update compiled Belegarbeit PDF [skip ci]"
+            git push
+          else
+            echo "No changes in 07 - Liefergeschwindigkeit.pdf"
+          fi
+
+  test-docker-examples:
+    name: Build & Run Docker Examples
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and run all examples in beispiele/
+        run: |
+          set -euo pipefail
+          found=0
+          for dir in beispiele/*/; do
+            [ -d "$dir" ] || continue
+            found=1
+            name="$(basename "$dir")"
+            echo "=== Prüfe Beispiel: ${name} ==="
+
+            if [ ! -f "${dir}Dockerfile" ]; then
+              echo "FEHLER: ${dir}Dockerfile fehlt!" >&2
+              exit 1
+            fi
+            if [ ! -f "${dir}README.adoc" ]; then
+              echo "FEHLER: ${dir}README.adoc fehlt!" >&2
+              exit 1
+            fi
+
+            image_tag="beleg07-${name,,}"
+            docker build -t "$image_tag" "$dir"
+            docker run --rm "$image_tag"
+          done
+
+          if [ "$found" -eq 0 ]; then
+            echo "Keine Beispielordner unter beispiele/ vorhanden – übersprungen."
+          fi

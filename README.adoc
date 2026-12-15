@@ -1,0 +1,15 @@
+= Beleg 07 – Liefergeschwindigkeit: DORA-Kennzahlen und SPACE-Framework
+
+* *Autoren:* Yafiet Ghebremeskel, Yannic Barnitzke Quental, Valentin Kugler
+* *Modul:* „Software Engineering“ (Prof. Dr. Andreas Both, Wintersemester 2026/2027) an der HTWK Leipzig
+* *Lizenz:* link:LICENSE[MIT]
+
+== Inhalte
+
+* link:07%20-%20Liefergeschwindigkeit.pdf[Belegarbeit (PDF)]
+* link:beleg/vorlage.tex[Belegarbeit (LaTeX-Vorlage)]
+* link:beleg/[Ordner `beleg/`]
+
+== Kurzzusammenfassung
+
+[TODO]

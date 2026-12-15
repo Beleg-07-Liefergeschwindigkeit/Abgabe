@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# LaTeX / Build-Artefakte & Vorlage
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.xdv
+beleg/_minted*/
+beleg/beleg.pdf
+Vorlage_*.zip
+
+# OS-Dateien
+.DS_Store
+Thumbs.db
