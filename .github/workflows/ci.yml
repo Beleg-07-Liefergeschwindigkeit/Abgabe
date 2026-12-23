@@ -24,7 +24,7 @@ jobs:
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: beleg
-          root_file: "vorlage.tex"
+          root_file: "07 - Liefergeschwindigkeit.tex"
           args: -pdf -interaction=nonstopmode -halt-on-error -jobname=beleg
 
       - name: Copy compiled PDF to repository root

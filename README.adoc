@@ -7,8 +7,10 @@
 == Inhalte
 
 * link:07%20-%20Liefergeschwindigkeit.pdf[Belegarbeit (PDF)]
-* link:beleg/vorlage.tex[Belegarbeit (LaTeX-Vorlage)]
+* link:beleg/07%20-%20Liefergeschwindigkeit.tex[Belegarbeit (LaTeX)]
 * link:beleg/[Ordner `beleg/`]
+* link:beispiele/[Ordner `beispiele/`]
+* link:praesentation/[Ordner `praesentation/`]
 
 == Kurzzusammenfassung
 
