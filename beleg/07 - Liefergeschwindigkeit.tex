@@ -40,7 +40,7 @@
 \authornote{Alle Studierenden trugen zu gleichen Teilen zu dieser Arbeit bei.}
 \author{B-Vorname B-Nachname}
 \authornotemark[1]
-\author{C-Vorname C-Nachname}
+\author{Valentin Kugler}
 \authornotemark[1]
 \affiliation{%
   \institution{Hochschule für Technik, Wirtschaft und Kultur Leipzig (HTWK Leipzig)}
@@ -56,7 +56,7 @@
 %% other information printed in the page headers. This command allows
 %% the author to define a more concise list
 %% of authors' names for this purpose.
-\renewcommand{\shortauthors}{A-Nachname, B-Nachname und C-Nachname}
+\renewcommand{\shortauthors}{A-Nachname, B-Nachname und Kugler}
 
 %%
 %% The abstract is a short summary of the work to be presented in the
@@ -105,21 +105,18 @@ Abschließend ...
 
 \section{Grundlagen}
 
-(Begriffe und Definitionen)
+\subsection{DORA-Kennzahlen}
+ Kim, Forsgren und Humble bildeten 2013 das Fundament für das Forschungsprogramm DevOps Research and Assessment (DORA), welches seit 2018 zur Google Cloud gehört. Umfrageantworten von fast 5\,000 Technologiefachkräften und über 100 Stunden qualitativer Daten bilden die Grundlage der Forschung im DORA-Report von 2025. Bei DORA steht Software Delivery Performance im Fokus. Erst durch die Auslieferung von Softwareprodukten wird reales Feedback geliefert. Dies führt dazu, dass die Software kontinuierlich weiterentwickelt werden muss, was langfristig sowohl positiv für Anwendende als auch für den Erfolg der Software ist \citep{debellis2025}.
+ 
+ Bei DORA werden keine Output-Zahlen gemessen, stattdessen das Outcome. Ein großer Arbeitsaufwand wird dabei nicht belohnt, dafür der reine geschäftliche Nutzen der Anwendung. Dabei dürfen Entwicklung und Betrieb nicht gegeneinander ausgespielt werden. Entwicklung wird nicht getrennt für Durchsatz und Betrieb nicht für Stabilität belohnt, sondern beide gemeinsam für ein globales Outcome \citep{sallin2021}.
 
-Test
-As noted in the introduction, the ``\verb|acmart|'' document class can
-be used to prepare many different kinds of documentation --- a
-dual-anonymous initial submission of a full-length technical paper, a
-two-page SIGGRAPH Emerging Technologies abstract, a ``camera-ready''
-journal article, a SIGCHI Extended Abstract, and more --- all by
-selecting the appropriate {\itshape template style} and {\itshape
-  template parameters}.
+ Das globale Outcome wird in DORA mittels zwei Faktoren in der Lieferleistung messbar gemacht. Diese sind Durchsatz (Throughput) und Instabilität (Instability) und bauen auf den klassischen Four Key Metrics (FKM) auf \citep{sallin2021, debellis2025}.
+ 
+Der Durchsatz wird anhand von drei Kennzahlen gemessen. Die erste Kennzahl ist die Deployment Frequency. Diese misst die Anzahl an Auslieferungen in einer spezifischen Zeit. Lead Time for Changes ist die Zeit, die es benötigt, vom Commit einer Änderung in die Versionskontrolle bis zur Auslieferung in der Produktion. Die Failed Deployment Recovery Time (früher Time to Restore Service) wurde ursprünglich bei den FKM der Stabilität zugeordnet, im DORA-Report 2025 wird sie als dritter Durchsatzfaktor gesehen. Sie zeigt die Zeit auf, die es benötigt, nach einem fehlgeschlagenen Deployment den Betrieb wiederherzustellen \citep{sallin2021, debellis2025}.
+ 
+ Zwei Faktoren messen die Stabilität bzw. die Instabilität. Change Fail Rate misst den Anteil der Deployments, bei welchen im Nachgang ein Eingreifen erforderlich ist. Oft in Form eines Rollbacks oder eines Hotfixes. Die zweite Kennzahl ist die Rework Rate, welche den Anteil an Deployments zählt, die ungeplant und aufgrund von Vorfällen in der Produktion stattfinden. Die Rework Rate wurde im DORA-Report 2025 neu ergänzt. \citep{debellis2025}.
 
-This document will explain the major features of the document
-class. For further information, the {\itshape \LaTeX\ User's Guide} is
-available from
-\url{https://www.acm.org/publications/proceedings-template}.
+%Evtl Hier eine Tabelle mit Kurzuübersicht was zu was gehört. 
 
 \subsection{Template Styles}
 
@@ -171,7 +168,7 @@ source file:
 \documentclass[acmtog]{acmart}
 \end{verbatim}
 
-\section{(Hauptteil mit ggf. mehreren Sections)}
+\section{Einfluss von KI auf die Lieferleitung}
 
 (der Hauptteil umfasst typischerweise ca. 2/3 bis 3/4 des Texts der Arbeit.)
 
@@ -432,7 +429,7 @@ of their usage.
 %% The next two lines define the bibliography style to be used, and
 %% the bibliography file.
 \bibliographystyle{ACM-Reference-Format}
-\bibliography{sample-base}
+\bibliography{beleg/references}
 
 %%
 %% If your work has an appendix, this is the place to put it.
