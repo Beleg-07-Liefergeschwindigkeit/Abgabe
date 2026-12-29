@@ -110,13 +110,32 @@ Abschließend ...
  
  Bei DORA werden keine Output-Zahlen gemessen, stattdessen das Outcome. Ein großer Arbeitsaufwand wird dabei nicht belohnt, dafür der reine geschäftliche Nutzen der Anwendung. Dabei dürfen Entwicklung und Betrieb nicht gegeneinander ausgespielt werden. Entwicklung wird nicht getrennt für Durchsatz und Betrieb nicht für Stabilität belohnt, sondern beide gemeinsam für ein globales Outcome \citep{sallin2021}.
 
- Das globale Outcome wird in DORA mittels zwei Faktoren in der Lieferleistung messbar gemacht. Diese sind Durchsatz (Throughput) und Instabilität (Instability) und bauen auf den klassischen Four Key Metrics (FKM) auf \citep{sallin2021, debellis2025}.
+ Das globale Outcome wird in DORA mittels zweier Faktoren in der Lieferleistung messbar gemacht. Diese sind Durchsatz (Throughput) und Instabilität (Instability) und bauen auf den klassischen Four Key Metrics (FKM) auf \citep{sallin2021, debellis2025}. Die fünf Metriken von DORA sind in Tabelle~\ref{tab:dora-metriken} zu sehen. 
  
 Der Durchsatz wird anhand von drei Kennzahlen gemessen. Die erste Kennzahl ist die Deployment Frequency. Diese misst die Anzahl an Auslieferungen in einer spezifischen Zeit. Lead Time for Changes ist die Zeit, die es benötigt, vom Commit einer Änderung in die Versionskontrolle bis zur Auslieferung in der Produktion. Die Failed Deployment Recovery Time (früher Time to Restore Service) wurde ursprünglich bei den FKM der Stabilität zugeordnet, im DORA-Report 2025 wird sie als dritter Durchsatzfaktor gesehen. Sie zeigt die Zeit auf, die es benötigt, nach einem fehlgeschlagenen Deployment den Betrieb wiederherzustellen \citep{sallin2021, debellis2025}.
  
- Zwei Faktoren messen die Stabilität bzw. die Instabilität. Change Fail Rate misst den Anteil der Deployments, bei welchen im Nachgang ein Eingreifen erforderlich ist. Oft in Form eines Rollbacks oder eines Hotfixes. Die zweite Kennzahl ist die Rework Rate, welche den Anteil an Deployments zählt, die ungeplant und aufgrund von Vorfällen in der Produktion stattfinden. Die Rework Rate wurde im DORA-Report 2025 neu ergänzt. \citep{debellis2025}.
+ Zwei Faktoren messen die Stabilität bzw. die Instabilität. Change Fail Rate misst den Anteil der Deployments, bei welchen im Nachgang ein Eingreifen erforderlich ist, oft in Form eines Rollbacks oder eines Hotfixes. Die zweite Kennzahl ist die Rework Rate, welche den Anteil an Deployments zählt, die ungeplant und aufgrund von Vorfällen in der Produktion stattfinden. Die Rework Rate wurde im DORA-Report 2025 neu ergänzt \citep{debellis2025}.
 
 %Evtl Hier eine Tabelle mit Kurzuübersicht was zu was gehört. 
+\begin{table*}[t]
+    \centering
+    \caption{Übersicht der fünf DORA-Kennzahlen nach \citet{debellis2025}.}
+    \label{tab:dora-metriken}
+    \begin{tabular}{lll}
+        \toprule
+        Kennzahl & Faktor & Messgröße \\
+        \midrule
+        Deployment Frequency & Durchsatz & Häufigkeit der Auslieferungen \\
+        Lead Time for Changes & Durchsatz & Zeit von Commit bis Produktion \\
+        Failed Deployment Recovery Time & Durchsatz & Wiederherstellungszeit nach Ausfall \\
+        Change Fail Rate & Instabilität & Anteil fehlerhafter Deployments \\
+        Rework Rate & Instabilität & Anteil ungeplanter Korrektur-Deployments \\
+        \bottomrule 
+    \end{tabular}
+\end{table*}
+
+Durchsatz und Stabilität stehen sich dabei nicht im Weg, im Gegenteil: Die DORA-Forschung belegt genau dies. Leistungsstarke Teams vereinen einen hohen Durchsatz und eine hohe Stabilität gleichzeitig. Häufige, kleinere Deployments, steigern dort die Stabilität. Jährliche Deployments sind mit einem hohen Risiko verbunden, während mehrere kleine Deployments jeden Tag, gestützt durch Automatisierungen wie Tests, sind nur kleineren Risiken ausgesetzt. Durchsatz ohne Stabilität ist hingegen nicht nachhaltig \citep{debellis2025}. DORA betrachtet die Lieferleistung in der Auslierferungsebene. Im nächsten Unterkaptiel ergänzt das SPACE-Framework die Entwickelndenperspektive.
+
 
 \subsection{Template Styles}
 
