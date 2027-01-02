@@ -137,57 +137,49 @@ Der Durchsatz wird anhand von drei Kennzahlen gemessen. Die erste Kennzahl ist d
 Durchsatz und Stabilität stehen sich dabei nicht im Weg, im Gegenteil: Die DORA-Forschung belegt genau dies. Leistungsstarke Teams vereinen einen hohen Durchsatz und eine hohe Stabilität gleichzeitig. Häufige, kleinere Deployments, steigern dort die Stabilität. Jährliche Deployments sind mit einem hohen Risiko verbunden, während mehrere kleine Deployments jeden Tag, gestützt durch Automatisierungen wie Tests, sind nur kleineren Risiken ausgesetzt. Durchsatz ohne Stabilität ist hingegen nicht nachhaltig \citep{debellis2025}. DORA betrachtet die Lieferleistung in der Auslierferungsebene. Im nächsten Unterkaptiel ergänzt das SPACE-Framework die Entwickelndenperspektive.
 
 
-\subsection{Template Styles}
+\subsection{SPACE-Framework}
 
-The primary parameter given to the ``\verb|acmart|'' document class is
-the {\itshape template style} which corresponds to the kind of publication
-or SIG publishing the work. This parameter is enclosed in square
-brackets and is a part of the {\verb|documentclass|} command:
-\begin{verbatim}
-  \documentclass[STYLE]{acmart}
-\end{verbatim}
 
-Journals use one of three template styles. All but three ACM journals
-use the {\verb|acmsmall|} template style:
-\begin{itemize}
-\item {\verb|acmsmall|}: The default journal template style.
-\item {\verb|acmlarge|}: Used by JOCCH and TAP.
-\item {\verb|acmtog|}: Used by TOG.
-\end{itemize}
+Rund um das Thema Produktivität von Entwicklern gibt es eine Vielzahl von Mythen und Missverständnissen. 
+....
+Essentiell ist zu verinnerlichen, dass Produktivität nicht nur anhand von einer Metrik oder Dimension betrachtet und bewertet werden kann. 
 
-The majority of conference proceedings documentation will use the {\verb|acmconf|} template style.
-\begin{itemize}
-\item {\verb|acmconf|}: The default proceedings template style.
-\item{\verb|sigchi|}: Used for SIGCHI conference articles.
-\item{\verb|sigchi-a|}: Used for SIGCHI ``Extended Abstract'' articles.
-\item{\verb|sigplan|}: Used for SIGPLAN conference articles.
-\end{itemize}
+Das SPACE-Framework wurde genau aus diesem Grund entwickelt um eine Mehrdimensioale Sicht mit klaren Kernaspekten zu schaffen.
 
-\subsection{Template Parameters}
+Bei der ersten Dimension handelt es sich um Satisfaction(Zufriedenheit). Es geht dabei darum, wie glücklich 
+die Entwickler bei ihrer Arbeit und Arbeitsumfeld sind.  
 
-In addition to specifying the {\itshape template style} to be used in
-formatting your work, there are a number of {\itshape template parameters}
-which modify some part of the applied template style. A complete list
-of these parameters can be found in the {\itshape \LaTeX\ User's Guide.}
+Zufriedenheit ist stark mit Produktivität verknüpft. So kann eine niedrige Zufriedenheit bei sonst guten Produktivitäsmetriken darauf hindeuten, dass Entwickler überlastet sind oder über ihre Grenzen hinaus arbeiten. So kann beispielsweise ein möglicher burnout von Mitarbeitern ein drastischen Einbruch von Produktivität bedeuten.
 
-Frequently-used parameters, or combinations of parameters, include:
-\begin{itemize}
-\item {\verb|anonymous,review|}: Suitable for a ``dual-anonymous''
-  conference submission. Anonymizes the work and includes line
-  numbers. Use with the \verb|\acmSubmissionID| command to print the
-  submission's unique ID on each page of the work.
-\item{\verb|authorversion|}: Produces a version of the work suitable
-  for posting by the author.
-\item{\verb|screen|}: Produces colored hyperlinks.
-\end{itemize}
+Mögliche Wege und die Zufriedenheit der mitarbeiter zu steigern wäre zb. sogennate "mental health" day, welche Arbeitsfreihe Tage sind um das Wohlbefinden zu steigern. 
 
-This document uses the following string as the first command in the
-source file:
-\begin{verbatim}
-\documentclass[acmtog]{acmart}
-\end{verbatim}
+Nun stellt sich die Frage, wie man Zufriedenheit am besten messen kann. Eine der effektivsten Methoden sind Umfragen. Mit ihnen kann man verschiedene sich einen guten Überblick über die verschiedenen Aspekte die zur gesamt Zufriedenheit führen veranschaulichen und messen.
 
-\section{Einfluss von KI auf die Lieferleitung}
+Um sich eine Bilde über die Lage bei Mitarbeitern allgemein zu machen, könnte man frgaen wie zufrieden sie sind und ob sie ihr Team weiterempfehlen würden. 
+
+Bei Entwicklern könnte man erfragen, ob sie alle nötigen resourcen und Werkzeuge haben um ihre Aufgaben u erledigen. 
+
+Spezielle zu Burnout wäre eine möglicher Aspekt wie oft sie erschöpftr sind durch ausgedehnte Zeiträume von Stress durch die Arbeit. 
+
+
+
+
+
+\section{Einfluss von KI auf die Lieferleistung}
+
+\subsection{KI-Befunde}
+
+In 2025 nutzten 90\% der Befragten KI in ihrer Arbeit. Davon geben über 80\% an, dadurch produktiver zu arbeiten. Trotzdem geben ca. 30\% an, dem KI generierten Text nicht zu vertrauen. Dies zeigt auf, dass Prüf- und Validierungskompetenzen erforderlich sind \citep{debellis2025}. 
+
+Nach dem DORA-Report 2024 sank der Software-Durchsatz mit jedem Anstieg der KI-Nutzung von 25\% um 1,5\% und die Instabilität nahm um 7,2\% zu. Im DORA-Report 2025 konnte ein Wandel festgestellt werden. Der Durchsatz von Software-Auslieferungen nimmt zu und stieg vom negativen ins Positive. Zudem stieg der Anteil der sinnvollen Arbeitszeit im Zusammenhang mit KI. Ebenso galt bisher, dass die Nutzung von KI keinen Einfluss auf die Produktqualität hat. Die DORA-Forschung konnte in 2025 erstmals einen positiven Einfluss von KI auf die Produktqualität aufzeigen. Zurückführen lassen sich die Änderungen auf eine bessere Adaption von KI in den Einsatzbereichen und durch bessere KI-Modelle \citep{debellis2025, maslej2025artificialintelligenceindexreport}. Trotz der Verbesserungen führt KI nach dem DORA-Report weiterhin zu einer höheren Software-Auslieferung-Instabilität \citep{debellis2025}.
+
+Die Nutzung von KI zeigt in 2025 eine höhere individuelle Effektivität, Code Qualität, Teamleistung und Organisationsleistung. KI kann Einzelpersonen entlasten bei Routinearbeiten und Auswertung großer Mengen an Informationen, sowie bei komplexen Planungsaufgaben. Über mehrere Personen und Abreitszyklen können sich diese Entlastungen summieren und gegenseitig verstärken. Dies hilft Teams und Organisationen. Trotz der Vorteile zeigt KI kein positiven Effekt auf Hindernisse im Alltag und Burnouts. KI unterstützt bei individuellen und sich wiederholenden Aufgaben, Reibungen und Burnout entstehen allerdings auf der Ebene der Unternehmenskultur- und Struktur. Solange dieses System sich nicht ändert, ist in diesen Punkten keine Besserung in Sicht. \citep{debellis2025}.
+
+Die zentrale Erkentniss des DORA-Reports 2025 ist, dass KI ein Verstärker bzw. ein Spiegel einer Organisation ist. Bei gut aufgestellten Organisationen ver die KI 
+
+
+
+
 
 (der Hauptteil umfasst typischerweise ca. 2/3 bis 3/4 des Texts der Arbeit.)
 
